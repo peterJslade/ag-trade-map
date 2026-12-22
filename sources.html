@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and licences</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<style>
+  main.doc { max-width: 760px; padding: 0 1.2rem 2rem; line-height: 1.55; font-size: .95rem; }
+  main.doc h2 { font-size: 1.05rem; margin-top: 1.6rem; }
+  main.doc dt { font-weight: 600; margin-top: .8rem; }
+  main.doc dd { margin: .2rem 0 0 0; }
+  main.doc code { font-size: .85em; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Sources and licences</h1>
+  <nav class="nav"><a href="index.html">Trade map</a> · <strong>Sources</strong></nav>
+</header>
+<main class="doc">
+<p>Every number on this site comes from the public sources below. We process them (select agri-food products,
+group them, add up months and countries) but do not change them.</p>
+
+<h2>Trade by product, country and province</h2>
+<dl>
+  <dt>Statistics Canada, Canadian International Merchandise Trade (CIMT) Web Application, catalogue 71-607-X2021004, comprehensive download files</dt>
+  <dd>Monthly domestic exports and imports by Harmonized System code, country and province, January 1988 to the latest month available.
+  Licence: <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence</a>.
+  Adapted from Statistics Canada, Canadian International Merchandise Trade Web Application, 1988 to the latest month. This does not constitute an endorsement by Statistics Canada of this product.</dd>
+  <dt>Which products count as agri-food and seafood</dt>
+  <dd>The WTO Agreement on Agriculture, Annex 1 (<a href="https://www.wto.org/english/docs_e/legal_e/14-ag_02_e.htm">wto.org</a>), plus fish and seafood (HS chapter 3 and related codes).
+  With this definition, 2024 exports come to $100.4 billion, against $100.3 billion published by Agriculture and Agri-Food Canada.</dd>
+</dl>
+
+<h2 id="world">World context</h2>
+<dl>
+  <dt>CEPII, BACI international trade database (HS 1992, version 202601)</dt>
+  <dd>Used for Canada's share of world exports. Gaulier, G. and Zignago, S. (2010). BACI: International Trade Database at the Product-Level. The 1994-2007 Version. CEPII Working Paper N°2010-23.
+  Licence: <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf">Etalab Open Licence 2.0</a>.</dd>
+</dl>
+
+<h2>Events</h2>
+<p>Each event on the time line links to the official notice or news report it is based on. By default only events about the chosen product are shown; a checkbox adds economy-wide events.</p>
+
+<h2>Maps and software</h2>
+<dl>
+  <dt>Natural Earth</dt><dd>Country and province shapes, 1:50 million scale. Public domain. <a href="https://www.naturalearthdata.com/">naturalearthdata.com</a>. Borders are shown for convenience and imply no position on any boundary.</dd>
+
+  <dt>MapLibre GL JS 6.22.0</dt><dd>BSD 3-Clause licence (<code>vendor/maplibre-gl/LICENSE.txt</code>).</dd>
+  <dt>hyparquet 1.35.1</dt><dd>MIT licence (<code>vendor/hyparquet/LICENSE</code>).</dd>
+  <dt>fzstd 0.1.1</dt><dd>MIT licence (<code>vendor/fzstd/LICENSE</code>).</dd>
+</dl>
+
+<h2>What the numbers mean</h2>
+<ul>
+  <li><strong>Exports</strong> are domestic exports: goods produced in Canada. Re-exports (goods imported and shipped out again unchanged) are left out. The province is where the goods came from.</li>
+  <li><strong>Imports</strong> are shown by the province where they cleared customs, which is not always where they were used.</li>
+  <li>Values are in Canadian dollars, not adjusted for inflation. Recent months are revised by Statistics Canada.</li>
+  <li>Quantities are in tonnes for goods sold by weight, otherwise head, litres or other units. Quantities in different units are never added together.</li>
+</ul>
+
+</main>
+</body>
+</html>

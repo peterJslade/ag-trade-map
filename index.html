@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canada's agri-food trade map</title>
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<!-- fetch all modules at once instead of one import level at a time -->
+<link rel="modulepreload" href="vendor/hyparquet/src/alp.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/assemble.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/bloom.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/column.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/constants.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/convert.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/datapage.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/delta.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/encoding.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/filter.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/geoparquet.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/index.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/indexes.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/metadata.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/plain.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/plan.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/query.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/read.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/rowgroup.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/scan.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/schema.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/snappy.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/thrift.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/utils.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/variant.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/wkb.js">
+<link rel="modulepreload" href="vendor/hyparquet/src/xxhash.js">
+<link rel="modulepreload" href="vendor/fzstd/index.mjs">
+<link rel="modulepreload" href="vendor/maplibre-gl/maplibre-gl.mjs">
+<link rel="modulepreload" href="app.js">
+</head>
+<body>
+<header class="top">
+  <h1>Where Canada's food and farm products go, and where they come from</h1>
+  <nav class="nav"><strong>Trade map</strong> · <a href="sources.html">Sources</a>
+    <button id="info-btn" class="info-btn" aria-haspopup="dialog">About the data</button></nav>
+</header>
+
+<form id="controls" class="controls" aria-label="Choose what to show" onsubmit="return false">
+  <fieldset class="seg" aria-label="Direction of trade">
+    <input type="radio" name="flow" id="flow-exp" value="exp" checked><label for="flow-exp">Exports</label>
+    <input type="radio" name="flow" id="flow-imp" value="imp"><label for="flow-imp">Imports</label>
+  </fieldset>
+  <label>Product group <select id="group"></select></label>
+  <label>Product <select id="commodity"></select></label>
+  <label>Detail (HS code) <select id="hs6"><option value="">All codes</option></select></label>
+  <label class="search">Find a product <input id="search" type="search" list="hs-list" placeholder="e.g. bananas, maple, oats" autocomplete="off"></label>
+  <datalist id="hs-list"></datalist>
+  <label>From <select id="from"></select></label>
+  <label>To <select id="to"></select></label>
+  <label><span id="prov-label">Province</span> <select id="province"></select></label>
+</form>
+
+<main class="layout">
+  <section class="map-wrap" aria-label="World map of trade by country. The table lists the same numbers.">
+    <div id="map"></div>
+    <div id="legend" class="legend" aria-hidden="true"></div>
+    <div id="loading" class="loading" hidden>Loading…</div>
+  </section>
+
+  <section class="panel" aria-live="polite" tabindex="0" aria-label="Details">
+    <p id="headline" class="headline"></p>
+    <p id="hs-note" class="note hs-note" hidden></p>
+    <div id="world" class="world" hidden></div>
+    <div class="chart-head">
+      <h2 id="chart-title">Month by month</h2>
+      <span><button id="clear-partner" class="link-btn" hidden>Show all countries</button>
+      <button id="play-btn" type="button" class="info-btn" aria-pressed="false">▶ Play month by month</button></span>
+    </div>
+    <fieldset class="seg seg-small" aria-label="What the monthly chart shows">
+      <input type="radio" name="measure" id="m-value" value="value" checked><label for="m-value">Value</label>
+      <input type="radio" name="measure" id="m-qty" value="qty"><label for="m-qty" id="measure-qty-label">Tonnes</label>
+      <input type="radio" name="measure" id="m-uv" value="uv"><label for="m-uv" id="measure-uv-label">$ per tonne</label>
+    </fieldset>
+    <div id="chart" class="chart"></div>
+    <h2>A typical year</h2>
+    <div id="season" class="season"></div>
+    <p id="season-note" class="note"></p>
+    <div class="chart-head"><h2>Events</h2><label class="note"><input type="checkbox" id="all-events"> Also show economy-wide events (trade agreements, COVID, transport)</label></div>
+    <ol id="events" class="events"></ol>
+    <div class="chart-head"><h2>Top trading partners</h2><button id="download" type="button" class="link-btn">Download this selection (CSV)</button></div>
+    <p id="concentration" class="concentration"></p>
+    <div class="table-wrap">
+      <table id="partners">
+        <thead><tr><th scope="col">Country</th><th scope="col" class="num">Value</th><th scope="col" class="num">Share</th><th scope="col" class="num" id="qty-head">Tonnes</th><th scope="col" class="num" id="uv-head">$ per tonne</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="table-note" class="note"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="source"></p>
+  <p class="note"><a href="sources.html">Sources and licences</a></p>
+</footer>
+
+<dialog id="info" aria-labelledby="info-title">
+  <h2 id="info-title">About the data</h2>
+  <div id="info-body"></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<div id="tip" class="tip" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

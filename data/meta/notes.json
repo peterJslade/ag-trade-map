@@ -1,0 +1,8 @@
+{
+ "source": "Adapted from Statistics Canada, Canadian International Merchandise Trade Web Application (71-607-X2021004), comprehensive download files, 1988 to latest month. This does not constitute an endorsement by Statistics Canada of this product.",
+ "exports": "Exports are domestic exports: goods grown, produced or manufactured in Canada. They leave out re-exports (goods imported and shipped out again unchanged), so the province is the province where the goods came from. This is the basis AAFC uses for agri-food and seafood exports ($100.3 billion in 2024). Total exports including re-exports were about 2% higher in 2024.",
+ "imports": "Imports are by province of clearance: where the goods cleared customs, not necessarily where they were used.",
+ "values": "Values are Canadian dollars, not adjusted for inflation, customs basis.",
+ "quantities": "Quantities are in tonnes for goods measured by weight; head, litres or other units otherwise. Some goods have no quantity recorded.",
+ "scope": "Agri-food follows the WTO Agreement on Agriculture (Annex 1); seafood adds fish, crustaceans, molluscs and their products."
+}

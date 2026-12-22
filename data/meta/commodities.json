@@ -1,0 +1,332 @@
+[
+ {
+  "group": "Animal feed",
+  "slug": "animal_feed",
+  "commodities": [
+   {
+    "id": "other_feed",
+    "label": "Other animal feed and residues"
+   },
+   {
+    "id": "pet_food",
+    "label": "Pet food"
+   }
+  ]
+ },
+ {
+  "group": "Beverages",
+  "slug": "beverages",
+  "commodities": [
+   {
+    "id": "other_beverages",
+    "label": "Other beverages"
+   },
+   {
+    "id": "spirits",
+    "label": "Spirits"
+   },
+   {
+    "id": "wine",
+    "label": "Wine"
+   }
+  ]
+ },
+ {
+  "group": "Dairy, eggs and honey",
+  "slug": "dairy_eggs_and_honey",
+  "commodities": [
+   {
+    "id": "cheese",
+    "label": "Cheese"
+   },
+   {
+    "id": "honey",
+    "label": "Honey"
+   },
+   {
+    "id": "other_dairy",
+    "label": "Other dairy and eggs"
+   }
+  ]
+ },
+ {
+  "group": "Fruit and vegetables",
+  "slug": "fruit_and_vegetables",
+  "commodities": [
+   {
+    "id": "blueberries",
+    "label": "Blueberries"
+   },
+   {
+    "id": "frozen_potatoes",
+    "label": "Frozen potato products"
+   },
+   {
+    "id": "fruit_nuts",
+    "label": "Other fruit and nuts"
+   },
+   {
+    "id": "vegetables",
+    "label": "Other vegetables"
+   },
+   {
+    "id": "potatoes",
+    "label": "Potatoes (fresh)"
+   },
+   {
+    "id": "prepared_fruit_veg",
+    "label": "Prepared fruit and vegetables"
+   }
+  ]
+ },
+ {
+  "group": "Grains",
+  "slug": "grains",
+  "commodities": [
+   {
+    "id": "barley",
+    "label": "Barley"
+   },
+   {
+    "id": "corn",
+    "label": "Corn"
+   },
+   {
+    "id": "durum",
+    "label": "Durum wheat"
+   },
+   {
+    "id": "malt",
+    "label": "Malt"
+   },
+   {
+    "id": "oats",
+    "label": "Oats"
+   },
+   {
+    "id": "other_grains",
+    "label": "Other grains"
+   },
+   {
+    "id": "other_milled",
+    "label": "Other milled products and starches"
+   },
+   {
+    "id": "wheat",
+    "label": "Wheat (excluding durum)"
+   },
+   {
+    "id": "wheat_flour",
+    "label": "Wheat flour"
+   }
+  ]
+ },
+ {
+  "group": "Live animals",
+  "slug": "live_animals",
+  "commodities": [
+   {
+    "id": "cattle",
+    "label": "Live cattle"
+   },
+   {
+    "id": "hogs",
+    "label": "Live hogs"
+   },
+   {
+    "id": "other_live",
+    "label": "Other live animals"
+   }
+  ]
+ },
+ {
+  "group": "Meat",
+  "slug": "meat",
+  "commodities": [
+   {
+    "id": "beef",
+    "label": "Beef"
+   },
+   {
+    "id": "other_meat",
+    "label": "Other meat"
+   },
+   {
+    "id": "pork",
+    "label": "Pork"
+   },
+   {
+    "id": "poultry_meat",
+    "label": "Poultry meat"
+   }
+  ]
+ },
+ {
+  "group": "Oilseeds and oils",
+  "slug": "oilseeds_and_oils",
+  "commodities": [
+   {
+    "id": "canola_meal",
+    "label": "Canola meal"
+   },
+   {
+    "id": "canola_oil",
+    "label": "Canola oil"
+   },
+   {
+    "id": "canola_seed",
+    "label": "Canola seed"
+   },
+   {
+    "id": "flaxseed",
+    "label": "Flaxseed"
+   },
+   {
+    "id": "mustard_seed",
+    "label": "Mustard seed"
+   },
+   {
+    "id": "other_fats_oils",
+    "label": "Other fats and oils"
+   },
+   {
+    "id": "other_seeds",
+    "label": "Other seeds and plants"
+   },
+   {
+    "id": "soybean_oil",
+    "label": "Soybean oil"
+   },
+   {
+    "id": "soybeans",
+    "label": "Soybeans"
+   }
+  ]
+ },
+ {
+  "group": "Other agri-food products",
+  "slug": "other_agri_food_products",
+  "commodities": [
+   {
+    "id": "ginseng",
+    "label": "Ginseng"
+   },
+   {
+    "id": "hides_fibres",
+    "label": "Hides, skins, wool and fibres"
+   },
+   {
+    "id": "other_agri",
+    "label": "Other agri-food products"
+   },
+   {
+    "id": "plants",
+    "label": "Plants and flowers"
+   },
+   {
+    "id": "tobacco",
+    "label": "Tobacco"
+   }
+  ]
+ },
+ {
+  "group": "Processed foods",
+  "slug": "processed_foods",
+  "commodities": [
+   {
+    "id": "bakery",
+    "label": "Bread and bakery products"
+   },
+   {
+    "id": "coffee_tea_spices",
+    "label": "Coffee, tea and spices"
+   },
+   {
+    "id": "food_preparations",
+    "label": "Food preparations n.e.s."
+   },
+   {
+    "id": "cereal_preparations",
+    "label": "Other cereal and flour preparations"
+   },
+   {
+    "id": "other_preparations",
+    "label": "Sauces, soups and other preparations"
+   }
+  ]
+ },
+ {
+  "group": "Pulses",
+  "slug": "pulses",
+  "commodities": [
+   {
+    "id": "chickpeas",
+    "label": "Chickpeas"
+   },
+   {
+    "id": "beans",
+    "label": "Dry beans"
+   },
+   {
+    "id": "peas",
+    "label": "Dry peas"
+   },
+   {
+    "id": "faba_beans",
+    "label": "Faba beans"
+   },
+   {
+    "id": "lentils",
+    "label": "Lentils"
+   },
+   {
+    "id": "other_pulses",
+    "label": "Other pulses"
+   }
+  ]
+ },
+ {
+  "group": "Seafood",
+  "slug": "seafood",
+  "commodities": [
+   {
+    "id": "crab",
+    "label": "Crab"
+   },
+   {
+    "id": "lobster",
+    "label": "Lobster"
+   },
+   {
+    "id": "other_seafood",
+    "label": "Other fish and seafood"
+   },
+   {
+    "id": "shrimp",
+    "label": "Shrimp"
+   }
+  ]
+ },
+ {
+  "group": "Sugar, confectionery and cocoa",
+  "slug": "sugar_confectionery_and_cocoa",
+  "commodities": [
+   {
+    "id": "chocolate",
+    "label": "Chocolate"
+   },
+   {
+    "id": "maple",
+    "label": "Maple syrup and sugar"
+   },
+   {
+    "id": "cocoa",
+    "label": "Other cocoa products"
+   },
+   {
+    "id": "sugar_confectionery",
+    "label": "Sugar and confectionery"
+   }
+  ]
+ }
+]
